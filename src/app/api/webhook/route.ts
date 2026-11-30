@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db, isSupabaseConfigured } from '@/lib/supabase';
 import { notifyAdmin, sendTelegramMessage } from '@/lib/notify';
 import { upsertUser } from '@/lib/users';
+import { GUIDE_VIDEO_URL } from '@/lib/guide';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +15,8 @@ const CHANNEL = process.env.OFFICIAL_CHANNEL_USERNAME || '';
  *   (A /start argument, if any, is ignored — there is no invite system.)
  * - /help, /orders as before.
  * - Any other DM text: treated as a support message — stored and forwarded
- *   to the admin (ADMIN_TELEGRAM_ID).
+ *   to the admin (ADMIN_TELEGRAM_ID), and the user gets one short auto-reply
+ *   with the how-to-buy video guide link (see src/lib/guide.ts).
  * - New joins (/start) are forwarded to the admin.
  * Set the webhook with: https://api.telegram.org/bot<TOKEN>/setWebhook?url=<APP_URL>/api/webhook
  * (see BOT_SETUP.md). Requires TELEGRAM_BOT_TOKEN.
@@ -112,9 +114,15 @@ export async function POST(req: NextRequest) {
       });
     }
     void notifyAdmin(`💬 Support DM from @${username || fromId} (${fromId}):\n${text.slice(0, 1000)}`);
+    // Auto-reply: acknowledge + point to the how-to-buy video guide.
+    // Admin forwarding above is untouched — the admin still receives the
+    // message and can reply; this is one short reply per incoming message.
     await sendTelegramMessage(
       chatId,
-      'Thanks — your message was sent to support. We will reply here.',
+      'Thanks — your message was sent to support. We will reply here.\n\n' +
+        '🎥 How to buy USDT — watch the video guide:\n' +
+        `${GUIDE_VIDEO_URL}\n\n` +
+        'Or read the step-by-step guide inside the app (Buy → How to buy?).',
     );
   }
 

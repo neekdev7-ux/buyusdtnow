@@ -151,6 +151,9 @@ export default function BuyPage() {
         {isAdmin && <a href="/admin">Admin</a>}
       </div>
       <p className="subtitle">Buy USDT (TRC20) with TRX at a fixed rate. Pay TRX — USDT is sent to your wallet after the payment is confirmed on-chain.</p>
+      <a href="/guide" className="guide-banner">
+        <i className="fa fa-play-circle" aria-hidden="true" /> How to buy USDT? Step-by-step guide →
+      </a>
 
       {configError && <div className="error-box">{configError}</div>}
 
@@ -266,7 +269,8 @@ export default function BuyPage() {
           2. Send the exact TRX amount shown to the payment address.<br />
           3. After 19 on-chain confirmations, your USDT is sent to your address.<br />
           4. USDT is sent <b>only</b> after the TRX payment is confirmed on-chain.<br />
-          Support: @{config?.supportUsername || 'YourSupport'}
+          Support: @{config?.supportUsername || 'YourSupport'}<br />
+          <a href="/guide">Full step-by-step guide with video →</a>
         </div>
       </div>
 

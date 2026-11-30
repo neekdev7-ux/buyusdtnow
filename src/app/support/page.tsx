@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useTelegram } from '@/lib/useTelegram';
+import { GUIDE_VIDEO_URL } from '@/lib/guide';
 import TelegramGate from '../../components/TelegramGate';
 import FooterMenu from '../../components/FooterMenu';
 
@@ -71,6 +72,25 @@ function SupportInner() {
           </div>
         </div>
         <p className="subtitle">Message the admin — replies arrive here and by Telegram DM.</p>
+
+        <div className="card video-card">
+          <h2><i className="fa fa-youtube-play" aria-hidden="true" /> How to buy USDT — video guide</h2>
+          <p className="hint" style={{ fontSize: 13, marginTop: 0 }}>
+            New here? Watch the buying walkthrough first — it answers most questions.
+          </p>
+          <a
+            className="btn-primary"
+            style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}
+            href={GUIDE_VIDEO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ▶ Watch video guide
+          </a>
+          <div className="hint" style={{ marginTop: 8 }}>
+            Prefer reading? <a href="/guide">Step-by-step guide →</a>
+          </div>
+        </div>
 
         <div className="card">
           <h2><i className="fa fa-headset" aria-hidden="true" /> Your conversation</h2>

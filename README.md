@@ -103,7 +103,13 @@ include a spread — update it when TRX moves (see SECURITY.md).
   (`ADMIN_TELEGRAM_ID`) on Telegram.
 - **Support.** Users message from the Buy page or by DMing the bot; both land
   in the same inbox. The admin replies from `/admin` → Support inbox, and the
-  reply is delivered both in the app thread and by Telegram DM.
+  reply is delivered both in the app thread and by Telegram DM. Every support
+  DM also gets one short auto-reply with the how-to-buy video guide link
+  (see "How to buy guide" below) — admin forwarding is unaffected.
+- **How to buy guide.** `/guide` shows the 5-step buying walkthrough plus the
+  YouTube video guide (URL in `src/lib/guide.ts`, single source of truth).
+  Linked from the Buy page ("How to buy USDT?" banner) and the Support page
+  (video card at the top). Not a footer menubar tab — four tabs already fill it.
 
 ## Pages
 
@@ -112,7 +118,8 @@ include a spread — update it when TRX moves (see SECURITY.md).
 | `/` (Buy) | Rate display, amount chips (1000/2000/5000/10000/20000) + custom input, TRC20 address input with validation + paste, live TRX-to-pay, Create Order |
 | `/pay/[id]` | Exact TRX amount, payment address + copy + QR code, 30-min countdown, 15s status polling, TronScan links, "I Have Paid" button, manual TXID submission (timer freezes while under admin review) |
 | `/orders` | The user's orders by Telegram ID, with status + TXIDs |
-| `/support` | User ↔ admin support conversation (same inbox as the bot DMs) |
+| `/support` | User ↔ admin support conversation (same inbox as the bot DMs); video guide card at the top |
+| `/guide` | "How to buy USDT" — 5 numbered steps, Important note (TRX-only / TRC20-only), Watch video guide button |
 | `/admin` | Password login (`ADMIN_PASSWORD`), change rate/wallets/min/max, rate history, stats, pending TXID review (confirm/reject), pending payouts, mark USDT sent (with TXID), reject orders, delete expired/failed orders + support messages |
 
 ### Footer menubar (mobile-first)
